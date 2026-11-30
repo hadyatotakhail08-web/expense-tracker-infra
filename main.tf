@@ -88,6 +88,14 @@ resource "aws_instance" "app" {
   iam_instance_profile   = aws_iam_instance_profile.app.name
   key_name               = aws_key_pair.deployer.key_name
 
+  root_block_device {
+    volume_size = 16
+    volume_type = "gp3"
+    tags = {
+      Name = "expensetracker-tf-root"
+    }
+  }
+  
   tags = {
     Name    = "expensetracker-tf-server"
     project = "expensetrack"
